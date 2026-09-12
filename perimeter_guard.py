@@ -39,7 +39,7 @@ class PerimeterGuard:
 
             # Bottom-center anchor (feet position)
             center_x = int((x1 + x2) / 2)
-            center_y = int(y2)
+            center_y = int((y1 + y2) / 2)
 
             # Native OpenCV polygon test (>= 0 means on edge or inside)
             inside_zone = cv2.pointPolygonTest(self.zone_polygon, (center_x, center_y), False) >= 0

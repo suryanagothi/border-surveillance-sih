@@ -1,5 +1,22 @@
-venv/
+# Python bytecode & environments
 __pycache__/
 *.pyc
+venv/
+.env
+
+# Model weights
 *.pt
+*.onnx
+
+# Media captures & local databases
 *.mp4
+*.avi
+*.jpg
+*.png
+incidents.db
+alerts/
+
+# OS / Editor files
+.vscode/
+.idea/
+Thumbs.db

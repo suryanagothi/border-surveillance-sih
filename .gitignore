@@ -1,0 +1,17 @@
+# Python bytecode & environments
+__pycache__/
+*.pyc
+venv/
+.env
+
+# Media captures & local databases
+*.mp4
+*.avi
+*.jpg
+*.png
+incidents.db
+
+# OS / Editor files
+.vscode/
+.idea/
+Thumbs.db

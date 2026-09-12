@@ -3,17 +3,18 @@ from ultralytics import YOLO
 class BorderDetectorTracker:
     def __init__(self, model_path="yolov8n.pt"):
         self.model = YOLO(model_path)
-        # Class 0: person, 2: car, 3: motorcycle, 7: truck
-        self.allowed_classes = [0, 2, 3, 7]
+        # Class IDs: 0: person, 2: car, 3: motorcycle, 5: bus, 7: truck
+        self.target_classes = [0, 2, 3, 5, 7]
 
     def process_frame(self, frame):
-        # Run ByteTrack inference with a lower detection threshold (0.35) for fast movements
+        # Higher confidence (0.50) + iou threshold (0.6) stops ID jitter & false positives
         results = self.model.track(
             frame,
-            classes=self.allowed_classes,
+            classes=self.target_classes,
             tracker="bytetrack.yaml",
             persist=True,
-            conf=0.35,
+            conf=0.50,
+            iou=0.60,
             verbose=False
         )
 
@@ -27,12 +28,24 @@ class BorderDetectorTracker:
             confidences = result.boxes.conf
             track_ids = result.boxes.id
 
-            for box, class_id, confidence, track_id in zip(boxes, class_ids, confidences, track_ids):
+            for box, cls_id, conf, trk_id in zip(boxes, class_ids, confidences, track_ids):
+                name = self.model.names[int(cls_id)]
+                b = box.int().tolist()
+                x1, y1, x2, y2 = b
+                w, h = (x2 - x1), (y2 - y1)
+
+                is_vehicle = name in ["car", "motorcycle", "bus", "truck"]
+
+                # Precision filter: A vehicle detection smaller than 60x60 pixels indoors is a false alarm
+                if is_vehicle and (w < 60 or h < 60):
+                    continue
+
                 detected_objects.append({
-                    "track_id": int(track_id),
-                    "class_name": self.model.names[int(class_id)],
-                    "confidence": float(confidence),
-                    "bbox": box.int().tolist()
+                    "track_id": int(trk_id),
+                    "class_name": name,
+                    "confidence": float(conf),
+                    "bbox": b,
+                    "is_vehicle": is_vehicle
                 })
 
         return detected_objects

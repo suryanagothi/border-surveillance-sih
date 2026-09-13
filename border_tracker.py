@@ -2,19 +2,20 @@ from ultralytics import YOLO
 
 class BorderDetectorTracker:
     def __init__(self, model_path="yolov8n.pt"):
+        # Load standard multi-class COCO detector (detects both humans and vehicles)
         self.model = YOLO(model_path)
-        # Class IDs: 0: person, 2: car, 3: motorcycle, 5: bus, 7: truck
+        # 0: person, 2: car, 3: motorcycle, 5: bus, 7: truck
         self.target_classes = [0, 2, 3, 5, 7]
 
     def process_frame(self, frame):
-        # Higher confidence (0.50) + iou threshold (0.6) stops ID jitter & false positives
         results = self.model.track(
             frame,
             classes=self.target_classes,
             tracker="bytetrack.yaml",
             persist=True,
-            conf=0.50,
-            iou=0.60,
+            conf=0.30,  # Lower threshold ensures parked/night vehicles are detected
+            iou=0.50,
+            imgsz=640,
             verbose=False
         )
 
@@ -29,23 +30,26 @@ class BorderDetectorTracker:
             track_ids = result.boxes.id
 
             for box, cls_id, conf, trk_id in zip(boxes, class_ids, confidences, track_ids):
-                name = self.model.names[int(cls_id)]
+                c_id = int(cls_id)
+                name = self.model.names[c_id]
                 b = box.int().tolist()
                 x1, y1, x2, y2 = b
                 w, h = (x2 - x1), (y2 - y1)
 
                 is_vehicle = name in ["car", "motorcycle", "bus", "truck"]
 
-                # Precision filter: A vehicle detection smaller than 60x60 pixels indoors is a false alarm
-                if is_vehicle and (w < 60 or h < 60):
-                    continue
+                # Aspect ratio check for human crawling postures
+                posture = "UPRIGHT"
+                if c_id == 0 and w > 0 and (h / float(w)) < 0.75:
+                    posture = "CRAWLING"
 
                 detected_objects.append({
                     "track_id": int(trk_id),
                     "class_name": name,
                     "confidence": float(conf),
                     "bbox": b,
-                    "is_vehicle": is_vehicle
+                    "is_vehicle": is_vehicle,
+                    "posture": posture
                 })
 
         return detected_objects

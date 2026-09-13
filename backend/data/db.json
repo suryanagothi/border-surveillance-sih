@@ -16,7 +16,7 @@
       "fovAngle": 65,
       "azimuth": 185,
       "elevation": -12,
-      "threatLevel": "NORMAL",
+      "threatLevel": "BREACH_ALERT",
       "mode": "NORMAL",
       "tripwires": [
         {
@@ -250,6 +250,364 @@
     }
   ],
   "incidents": [
+    {
+      "id": "inc-1789292745894-374",
+      "timestamp": "2026-09-13T09:45:45.894Z",
+      "status": "OPEN",
+      "dispatchedUnit": null,
+      "notes": "",
+      "cameraId": "BOP-04",
+      "cameraName": "Sector Alpha - Desert Perimeter Fence",
+      "sector": "ALPHA-01",
+      "type": "MANUAL_OPERATOR_DISPATCH",
+      "severity": "HIGH",
+      "targetClass": "OPERATOR",
+      "confidence": 95,
+      "location": {
+        "lat": 31.7825,
+        "lng": -106.4215
+      },
+      "trackId": 999,
+      "className": "OPERATOR"
+    },
+    {
+      "id": "inc-1789292722431-285",
+      "timestamp": "2026-09-13T09:45:22.431Z",
+      "status": "OPEN",
+      "dispatchedUnit": null,
+      "notes": "",
+      "cameraId": "BOP-04",
+      "cameraName": "Sector Alpha - Desert Perimeter Fence",
+      "sector": "ALPHA-01",
+      "type": "BREACH_GEOFENCE",
+      "severity": "CRITICAL",
+      "targetClass": "PERSON",
+      "confidence": 95,
+      "location": {
+        "lat": 31.7825,
+        "lng": -106.4215
+      },
+      "trackId": 174,
+      "className": "PERSON",
+      "zone": "Sector A"
+    },
+    {
+      "id": "inc-1789292722379-243",
+      "timestamp": "2026-09-13T09:45:22.379Z",
+      "status": "OPEN",
+      "dispatchedUnit": null,
+      "notes": "",
+      "cameraId": "BOP-04",
+      "cameraName": "Sector Alpha - Desert Perimeter Fence",
+      "sector": "ALPHA-01",
+      "type": "BREACH_GEOFENCE",
+      "severity": "CRITICAL",
+      "targetClass": "PERSON",
+      "confidence": 95,
+      "location": {
+        "lat": 31.7825,
+        "lng": -106.4215
+      },
+      "trackId": 175,
+      "className": "PERSON",
+      "zone": "Sector A"
+    },
+    {
+      "id": "inc-1789292715581-686",
+      "timestamp": "2026-09-13T09:45:15.581Z",
+      "status": "OPEN",
+      "dispatchedUnit": null,
+      "notes": "",
+      "cameraId": "BOP-04",
+      "cameraName": "Sector Alpha - Desert Perimeter Fence",
+      "sector": "ALPHA-01",
+      "type": "BREACH_GEOFENCE",
+      "severity": "CRITICAL",
+      "targetClass": "PERSON",
+      "confidence": 95,
+      "location": {
+        "lat": 31.7825,
+        "lng": -106.4215
+      },
+      "trackId": 140,
+      "className": "PERSON",
+      "zone": "Sector A"
+    },
+    {
+      "id": "inc-1789292705023-548",
+      "timestamp": "2026-09-13T09:45:05.023Z",
+      "status": "OPEN",
+      "dispatchedUnit": null,
+      "notes": "",
+      "cameraId": "BOP-04",
+      "cameraName": "Sector Alpha - Desert Perimeter Fence",
+      "sector": "ALPHA-01",
+      "type": "BREACH_GEOFENCE",
+      "severity": "CRITICAL",
+      "targetClass": "PERSON",
+      "confidence": 95,
+      "location": {
+        "lat": 31.7825,
+        "lng": -106.4215
+      },
+      "trackId": 119,
+      "className": "PERSON",
+      "zone": "Sector A"
+    },
+    {
+      "id": "inc-1789292704928-687",
+      "timestamp": "2026-09-13T09:45:04.928Z",
+      "status": "OPEN",
+      "dispatchedUnit": null,
+      "notes": "",
+      "cameraId": "BOP-04",
+      "cameraName": "Sector Alpha - Desert Perimeter Fence",
+      "sector": "ALPHA-01",
+      "type": "BREACH_GEOFENCE",
+      "severity": "CRITICAL",
+      "targetClass": "PERSON",
+      "confidence": 95,
+      "location": {
+        "lat": 31.7825,
+        "lng": -106.4215
+      },
+      "trackId": 116,
+      "className": "PERSON",
+      "zone": "Sector A"
+    },
+    {
+      "id": "inc-1789292703615-604",
+      "timestamp": "2026-09-13T09:45:03.615Z",
+      "status": "OPEN",
+      "dispatchedUnit": null,
+      "notes": "",
+      "cameraId": "BOP-04",
+      "cameraName": "Sector Alpha - Desert Perimeter Fence",
+      "sector": "ALPHA-01",
+      "type": "BREACH_GEOFENCE",
+      "severity": "CRITICAL",
+      "targetClass": "PERSON",
+      "confidence": 95,
+      "location": {
+        "lat": 31.7825,
+        "lng": -106.4215
+      },
+      "trackId": 104,
+      "className": "PERSON",
+      "zone": "Sector A"
+    },
+    {
+      "id": "inc-1789292703523-667",
+      "timestamp": "2026-09-13T09:45:03.523Z",
+      "status": "OPEN",
+      "dispatchedUnit": null,
+      "notes": "",
+      "cameraId": "BOP-04",
+      "cameraName": "Sector Alpha - Desert Perimeter Fence",
+      "sector": "ALPHA-01",
+      "type": "BREACH_GEOFENCE",
+      "severity": "CRITICAL",
+      "targetClass": "PERSON",
+      "confidence": 95,
+      "location": {
+        "lat": 31.7825,
+        "lng": -106.4215
+      },
+      "trackId": 111,
+      "className": "PERSON",
+      "zone": "Sector A"
+    },
+    {
+      "id": "inc-1789292699830-243",
+      "timestamp": "2026-09-13T09:44:59.830Z",
+      "status": "OPEN",
+      "dispatchedUnit": null,
+      "notes": "",
+      "cameraId": "BOP-04",
+      "cameraName": "Sector Alpha - Desert Perimeter Fence",
+      "sector": "ALPHA-01",
+      "type": "BREACH_GEOFENCE",
+      "severity": "CRITICAL",
+      "targetClass": "PERSON",
+      "confidence": 95,
+      "location": {
+        "lat": 31.7825,
+        "lng": -106.4215
+      },
+      "trackId": 90,
+      "className": "PERSON",
+      "zone": "Sector A"
+    },
+    {
+      "id": "inc-1789292699705-58",
+      "timestamp": "2026-09-13T09:44:59.705Z",
+      "status": "OPEN",
+      "dispatchedUnit": null,
+      "notes": "",
+      "cameraId": "BOP-04",
+      "cameraName": "Sector Alpha - Desert Perimeter Fence",
+      "sector": "ALPHA-01",
+      "type": "BREACH_GEOFENCE",
+      "severity": "CRITICAL",
+      "targetClass": "PERSON",
+      "confidence": 95,
+      "location": {
+        "lat": 31.7825,
+        "lng": -106.4215
+      },
+      "trackId": 89,
+      "className": "PERSON",
+      "zone": "Sector A"
+    },
+    {
+      "id": "inc-1789292677974-887",
+      "timestamp": "2026-09-13T09:44:37.974Z",
+      "status": "OPEN",
+      "dispatchedUnit": null,
+      "notes": "",
+      "cameraId": "BOP-04",
+      "cameraName": "Sector Alpha - Desert Perimeter Fence",
+      "sector": "ALPHA-01",
+      "type": "BREACH_GEOFENCE",
+      "severity": "CRITICAL",
+      "targetClass": "PERSON",
+      "confidence": 95,
+      "location": {
+        "lat": 31.7825,
+        "lng": -106.4215
+      },
+      "trackId": 57,
+      "className": "PERSON",
+      "zone": "Sector A"
+    },
+    {
+      "id": "inc-1789292677957-264",
+      "timestamp": "2026-09-13T09:44:37.957Z",
+      "status": "OPEN",
+      "dispatchedUnit": null,
+      "notes": "",
+      "cameraId": "BOP-04",
+      "cameraName": "Sector Alpha - Desert Perimeter Fence",
+      "sector": "ALPHA-01",
+      "type": "BREACH_GEOFENCE",
+      "severity": "CRITICAL",
+      "targetClass": "PERSON",
+      "confidence": 95,
+      "location": {
+        "lat": 31.7825,
+        "lng": -106.4215
+      },
+      "trackId": 56,
+      "className": "PERSON",
+      "zone": "Sector A"
+    },
+    {
+      "id": "inc-1789292117239-345",
+      "timestamp": "2026-09-13T09:35:17.239Z",
+      "status": "OPEN",
+      "dispatchedUnit": null,
+      "notes": "",
+      "cameraId": "BOP-04",
+      "cameraName": "Sector Alpha - Desert Perimeter Fence",
+      "sector": "ALPHA-01",
+      "type": "BREACH_GEOFENCE",
+      "severity": "CRITICAL",
+      "targetClass": "PERSON",
+      "confidence": 95,
+      "location": {
+        "lat": 31.7825,
+        "lng": -106.4215
+      },
+      "trackId": 7,
+      "className": "PERSON",
+      "zone": "Sector A"
+    },
+    {
+      "id": "inc-1789292104952-127",
+      "timestamp": "2026-09-13T09:35:04.952Z",
+      "status": "OPEN",
+      "dispatchedUnit": null,
+      "notes": "",
+      "cameraId": "BOP-04",
+      "cameraName": "Sector Alpha - Desert Perimeter Fence",
+      "sector": "ALPHA-01",
+      "type": "BREACH_GEOFENCE",
+      "severity": "CRITICAL",
+      "targetClass": "PERSON",
+      "confidence": 95,
+      "location": {
+        "lat": 31.7825,
+        "lng": -106.4215
+      },
+      "trackId": 6,
+      "className": "PERSON",
+      "zone": "Sector A"
+    },
+    {
+      "id": "inc-1789292094968-911",
+      "timestamp": "2026-09-13T09:34:54.968Z",
+      "status": "OPEN",
+      "dispatchedUnit": null,
+      "notes": "",
+      "cameraId": "BOP-04",
+      "cameraName": "Sector Alpha - Desert Perimeter Fence",
+      "sector": "ALPHA-01",
+      "type": "BREACH_GEOFENCE",
+      "severity": "CRITICAL",
+      "targetClass": "PERSON",
+      "confidence": 95,
+      "location": {
+        "lat": 31.7825,
+        "lng": -106.4215
+      },
+      "trackId": 2,
+      "className": "PERSON",
+      "zone": "Sector A"
+    },
+    {
+      "id": "inc-1789291998350-696",
+      "timestamp": "2026-09-13T09:33:18.350Z",
+      "status": "OPEN",
+      "dispatchedUnit": null,
+      "notes": "",
+      "cameraId": "cam-01",
+      "cameraName": "Sector Alpha - Desert Perimeter Fence",
+      "sector": "ALPHA-01",
+      "type": "BREACH_P1_TACTICAL_BREACH",
+      "severity": "CRITICAL",
+      "targetClass": "person",
+      "confidence": 95,
+      "location": {
+        "lat": 31.7825,
+        "lng": -106.4215
+      },
+      "snapshot": "/alerts_snapshots/cam-01_person_1.jpg",
+      "trackId": 1,
+      "posture": "CRAWLING",
+      "snapshotPath": "alerts_snapshots/cam-01_person_1.jpg"
+    },
+    {
+      "id": "inc-1789291908451-420",
+      "timestamp": "2026-09-13T09:31:48.451Z",
+      "status": "OPEN",
+      "dispatchedUnit": null,
+      "notes": "",
+      "cameraId": "cam-01",
+      "cameraName": "Sector Alpha - Desert Perimeter Fence",
+      "sector": "ALPHA-01",
+      "type": "BREACH_P1_TACTICAL_BREACH",
+      "severity": "CRITICAL",
+      "targetClass": "person",
+      "confidence": 95,
+      "location": {
+        "lat": 31.7825,
+        "lng": -106.4215
+      },
+      "snapshot": "/alerts_snapshots/cam-01_person_1.jpg",
+      "trackId": 1,
+      "posture": "CRAWLING",
+      "snapshotPath": "alerts_snapshots/cam-01_person_1.jpg"
+    },
     {
       "id": "inc-1789270497026-263",
       "timestamp": "2026-09-12T23:00:00Z",

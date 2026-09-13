@@ -2,7 +2,6 @@ import streamlit as st
 import cv2
 import time
 import os
-import sqlite3
 from datetime import datetime
 import pandas as pd
 import numpy as np
@@ -11,6 +10,7 @@ import numpy as np
 from frame_reader import FreshFrameReader
 from perimeter_guard import PerimeterGuard
 from border_tracker import BorderDetectorTracker
+from incident_manager import IncidentManager
 
 # ============================================================
 # SENTINEL C2 — ULTIMATE BORDER WATCH INTERFACE
@@ -23,57 +23,6 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-DB = "surveillance.db"
-os.makedirs("alerts", exist_ok=True)
-
-# ------------------------------------------------------------
-# DATABASE ENGINE
-# ------------------------------------------------------------
-def init_db():
-    conn = sqlite3.connect(DB)
-    conn.execute("""
-        CREATE TABLE IF NOT EXISTS incidents (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            timestamp TEXT,
-            event TEXT,
-            target TEXT,
-            confidence REAL,
-            camera TEXT,
-            action TEXT
-        )
-    """)
-    conn.commit()
-    conn.close()
-
-def add_incident(event, target, confidence, camera="BOP-04", action="Operator"):
-    conn = sqlite3.connect(DB)
-    conn.execute("""
-        INSERT INTO incidents (timestamp, event, target, confidence, camera, action)
-        VALUES (?, ?, ?, ?, ?, ?)
-    """, (
-        datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
-        event,
-        target,
-        confidence,
-        camera,
-        action
-    ))
-    conn.commit()
-    conn.close()
-
-def get_incidents():
-    conn = sqlite3.connect(DB)
-    df = pd.read_sql_query("""
-        SELECT timestamp, event, target, confidence, action
-        FROM incidents
-        ORDER BY id DESC
-        LIMIT 8
-    """, conn)
-    conn.close()
-    return df
-
-init_db()
-
 # ------------------------------------------------------------
 # SESSION & ENGINE INITIALIZATION
 # ------------------------------------------------------------
@@ -83,6 +32,8 @@ if "guard" not in st.session_state:
     st.session_state.guard = PerimeterGuard()
 if "tracker" not in st.session_state:
     st.session_state.tracker = BorderDetectorTracker()
+if "incident_mgr" not in st.session_state:
+    st.session_state.incident_mgr = IncidentManager()
 if "captured_tracks" not in st.session_state:
     st.session_state.captured_tracks = set()
 if "last_intruder_crop" not in st.session_state:
@@ -93,7 +44,7 @@ if "current_cam" not in st.session_state:
     st.session_state.current_cam = "0"
 
 # ------------------------------------------------------------
-# MILITARY HUD STYLING (FIXED PADDING & VISIBILITY)
+# MILITARY HUD STYLING
 # ------------------------------------------------------------
 st.markdown("""
 <style>
@@ -181,18 +132,17 @@ section[data-testid="stSidebar"] {
 """, unsafe_allow_html=True)
 
 # ------------------------------------------------------------
-# SIDEBAR CONTROLS (CAMERA HOT-SWAPPING & ACTIONS)
+# SIDEBAR CONTROLS
 # ------------------------------------------------------------
 with st.sidebar:
     st.markdown("## 🎥 CAMERA CONFIG")
     camera_input = st.text_input(
         "Camera Source (0, 1, or URL)", 
         value="0",
-        help="Type '0' for laptop webcam, or paste IP stream (e.g. http://192.168.1.15:8080/video)"
+        help="Type '0' for webcam, or video filename like 'p2.mp4'"
     )
     camera_id = st.text_input("Camera ID", "BOP-04")
 
-    # Instant camera hot-swap without restarting
     if camera_input != st.session_state.current_cam:
         st.session_state.reader.update_source(camera_input)
         st.session_state.current_cam = camera_input
@@ -201,13 +151,29 @@ with st.sidebar:
     st.markdown("---")
     st.markdown("### 🚨 OPERATOR ACTIONS")
     if st.button("MANUAL DISPATCH ALERT"):
-        add_incident("Manual Operator Trigger", "PATROL-ALERT", 1.0, camera_id, "DISPATCHED")
-        st.success("Alert logged to SQLite!")
+        st.session_state.incident_mgr.log_breach(
+            frame=np.zeros((720, 1280, 3), dtype=np.uint8),
+            cam_id=camera_id,
+            tid=999,
+            cname="MANUAL_ALERT",
+            zone="RESTRICTED_MANUAL",
+            plate=None,
+            bbox=[0, 0, 10, 10]
+        )
+        st.session_state.incident_mgr.send_c2_alert({
+            "cameraId": camera_id,
+            "type": "MANUAL_OPERATOR_DISPATCH",
+            "severity": "HIGH",
+            "trackId": 999,
+            "className": "OPERATOR"
+        })
+        st.success("Manual dispatch sent to C2 & SQLite!")
+
     if st.button("CLEAR CAPTURE HISTORY"):
         st.session_state.captured_tracks.clear()
         st.success("Capture memory reset.")
 
-# Top Bar Header (Fully Visible)
+# Top Bar Header
 st.markdown("""
 <div class="top-nav">
     <div class="brand-title">🛡️ SENTINEL C2 - BORDER WATCH</div>
@@ -292,13 +258,26 @@ while True:
         cv2.putText(annotated, label, (x1, max(22, y1 - 8)),
                     cv2.FONT_HERSHEY_SIMPLEX, 0.55, box_color, 2)
 
-        # AUTOMATED FORENSIC SNAPSHOT & SQLITE LOGGING ON BREACH
+        # ASYNC FORENSIC SNAPSHOT & SQLITE LOGGING VIA INCIDENT MANAGER (P6)
         if status in ["BREACH", "LOITERING"] and track_id not in st.session_state.captured_tracks:
-            timestamp_str = datetime.now().strftime("%Y%m%d_%H%M%S")
-            scene_path = f"alerts/BREACH_{class_name}_ID{track_id}_{timestamp_str}.jpg"
-            cv2.imwrite(scene_path, frame)  # Saves forensic photo to alerts/ folder
-            
-            add_incident(f"{status} Detected", f"{class_name}-{track_id}", det["confidence"], camera_id, "ALARM_DISPATCHED")
+            # Asynchronously crops, saves to alerts_snapshots/, logs to SQLite, & forwards webhook without frame drops
+            st.session_state.incident_mgr.log_breach(
+                frame=frame,
+                cam_id=camera_id,
+                tid=track_id,
+                cname=class_name,
+                zone=f"{status}_RESTRICTED_A",
+                plate=None,
+                bbox=[x1, y1, x2, y2]
+            )
+            st.session_state.incident_mgr.send_c2_alert({
+                "cameraId": camera_id,
+                "type": f"{status}_GEOFENCE",
+                "severity": "CRITICAL",
+                "trackId": track_id,
+                "className": class_name,
+                "zone": "Sector A"
+            })
             st.session_state.captured_tracks.add(track_id)
 
     # Tactical HUD Telemetry
@@ -313,7 +292,6 @@ while True:
         video_feed_placeholder.image(frame_rgb, channels="RGB", use_container_width=True)
 
     # 3. Render Face Match Gallery
-    face_dummy = np.full((100, 90, 3), 35, dtype=np.uint8) if st.session_state.last_intruder_crop is None else st.session_state.last_intruder_crop
     face_gallery_placeholder.markdown(f"""
     <div class="face-container">
         <div class="face-slot">
@@ -343,22 +321,22 @@ while True:
     </div>
     """, unsafe_allow_html=True)
 
-    # 5. Refresh SQLite Table every 1.5 seconds
+    # 5. Refresh SQLite Table from IncidentManager every 1.5 seconds
     if time.time() - last_table_update > 1.5:
-        df = get_incidents()
+        df = st.session_state.incident_mgr.get_recent_logs(limit=8)
         if len(df) > 0:
-            df["confidence"] = (df["confidence"] * 100).round(0).astype(int).astype(str) + "%"
-            df = df.rename(columns={
+            display_df = df[["timestamp", "zone_status", "track_id", "camera_id", "class_name"]].copy()
+            display_df = display_df.rename(columns={
                 "timestamp": "TIME",
-                "event": "EVENT TYPE",
-                "target": "TARGET ID",
-                "confidence": "CONF.",
-                "action": "OPERATOR ACTION"
+                "zone_status": "EVENT TYPE",
+                "track_id": "TARGET ID",
+                "camera_id": "CAMERA",
+                "class_name": "CLASS"
             })
             try:
-                incident_table_placeholder.dataframe(df, width="stretch", hide_index=True)
+                incident_table_placeholder.dataframe(display_df, width="stretch", hide_index=True)
             except TypeError:
-                incident_table_placeholder.dataframe(df, use_container_width=True, hide_index=True)
+                incident_table_placeholder.dataframe(display_df, use_container_width=True, hide_index=True)
         last_table_update = time.time()
 
     # FPS Calculation

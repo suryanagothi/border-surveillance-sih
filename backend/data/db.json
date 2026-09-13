@@ -1,0 +1,639 @@
+{
+  "cameras": [
+    {
+      "id": "cam-01",
+      "name": "Sector Alpha - Desert Perimeter Fence",
+      "sector": "ALPHA-01",
+      "location": {
+        "lat": 31.7825,
+        "lng": -106.4215
+      },
+      "streamType": "procedural",
+      "proceduralPreset": "desert_fence",
+      "status": "ONLINE",
+      "fps": 30,
+      "resolution": "1080p",
+      "fovAngle": 65,
+      "azimuth": 185,
+      "elevation": -12,
+      "threatLevel": "NORMAL",
+      "mode": "NORMAL",
+      "tripwires": [
+        {
+          "id": "tw-01",
+          "name": "Primary Perimeter Line",
+          "p1": {
+            "x": 0.05,
+            "y": 0.65
+          },
+          "p2": {
+            "x": 0.95,
+            "y": 0.65
+          },
+          "direction": "inbound",
+          "enabled": true
+        }
+      ],
+      "geofences": [
+        {
+          "id": "geo-01",
+          "name": "Buffer Security Strip",
+          "type": "RESTRICTED",
+          "color": "#ef4444",
+          "points": [
+            {
+              "x": 0.05,
+              "y": 0.65
+            },
+            {
+              "x": 0.95,
+              "y": 0.65
+            },
+            {
+              "x": 0.95,
+              "y": 0.95
+            },
+            {
+              "x": 0.05,
+              "y": 0.95
+            }
+          ],
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "cam-02",
+      "name": "Sector Bravo - Mountain Pass Thermal FLIR",
+      "sector": "BRAVO-04",
+      "location": {
+        "lat": 31.7942,
+        "lng": -106.4028
+      },
+      "streamType": "procedural",
+      "proceduralPreset": "mountain_thermal",
+      "status": "ONLINE",
+      "fps": 30,
+      "resolution": "1080p",
+      "fovAngle": 50,
+      "azimuth": 220,
+      "elevation": -8,
+      "threatLevel": "NORMAL",
+      "mode": "THERMAL",
+      "tripwires": [
+        {
+          "id": "tw-02",
+          "name": "Ridge Pass Tripwire",
+          "p1": {
+            "x": 0.1,
+            "y": 0.55
+          },
+          "p2": {
+            "x": 0.9,
+            "y": 0.55
+          },
+          "direction": "inbound",
+          "enabled": true
+        }
+      ],
+      "geofences": [
+        {
+          "id": "geo-02",
+          "name": "Ridge Defile Zone",
+          "type": "RESTRICTED",
+          "color": "#f97316",
+          "points": [
+            {
+              "x": 0.1,
+              "y": 0.55
+            },
+            {
+              "x": 0.9,
+              "y": 0.55
+            },
+            {
+              "x": 0.9,
+              "y": 0.9
+            },
+            {
+              "x": 0.1,
+              "y": 0.9
+            }
+          ],
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "cam-03",
+      "name": "Sector Charlie - Rio Grande River Crossing",
+      "sector": "CHARLIE-02",
+      "location": {
+        "lat": 31.7698,
+        "lng": -106.4431
+      },
+      "streamType": "procedural",
+      "proceduralPreset": "river_crossing",
+      "status": "ONLINE",
+      "fps": 30,
+      "resolution": "1080p",
+      "fovAngle": 75,
+      "azimuth": 160,
+      "elevation": -15,
+      "threatLevel": "NORMAL",
+      "mode": "NORMAL",
+      "tripwires": [
+        {
+          "id": "tw-03",
+          "name": "River Bank Demarcation",
+          "p1": {
+            "x": 0,
+            "y": 0.6
+          },
+          "p2": {
+            "x": 1,
+            "y": 0.6
+          },
+          "direction": "inbound",
+          "enabled": true
+        }
+      ],
+      "geofences": [
+        {
+          "id": "geo-03",
+          "name": "Shallow Waters No-Go Area",
+          "type": "RESTRICTED",
+          "color": "#ef4444",
+          "points": [
+            {
+              "x": 0.05,
+              "y": 0.6
+            },
+            {
+              "x": 0.95,
+              "y": 0.6
+            },
+            {
+              "x": 0.95,
+              "y": 0.98
+            },
+            {
+              "x": 0.05,
+              "y": 0.98
+            }
+          ],
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "cam-04",
+      "name": "Sector Delta - Checkpoint Bravo Access Gate",
+      "sector": "DELTA-01",
+      "location": {
+        "lat": 31.7612,
+        "lng": -106.4589
+      },
+      "streamType": "procedural",
+      "proceduralPreset": "checkpoint_gate",
+      "status": "ONLINE",
+      "fps": 30,
+      "resolution": "1080p",
+      "fovAngle": 60,
+      "azimuth": 355,
+      "elevation": -5,
+      "threatLevel": "NORMAL",
+      "mode": "NIGHT_VISION",
+      "tripwires": [
+        {
+          "id": "tw-04",
+          "name": "Vehicle Barrier Line",
+          "p1": {
+            "x": 0.2,
+            "y": 0.7
+          },
+          "p2": {
+            "x": 0.8,
+            "y": 0.7
+          },
+          "direction": "inbound",
+          "enabled": true
+        }
+      ],
+      "geofences": [
+        {
+          "id": "geo-04",
+          "name": "Unauthorized Approach Zone",
+          "type": "WARNING",
+          "color": "#eab308",
+          "points": [
+            {
+              "x": 0.15,
+              "y": 0.4
+            },
+            {
+              "x": 0.85,
+              "y": 0.4
+            },
+            {
+              "x": 0.85,
+              "y": 0.75
+            },
+            {
+              "x": 0.15,
+              "y": 0.75
+            }
+          ],
+          "enabled": true
+        }
+      ]
+    }
+  ],
+  "incidents": [
+    {
+      "id": "inc-1789270497026-263",
+      "timestamp": "2026-09-12T23:00:00Z",
+      "status": "OPEN",
+      "dispatchedUnit": null,
+      "notes": "",
+      "cameraId": "CAM-ALPHA-01",
+      "cameraName": "Sector Alpha - Desert Perimeter Fence",
+      "sector": "ALPHA-01",
+      "type": "PERIMETER_BREACH",
+      "severity": "CRITICAL",
+      "targetClass": "person",
+      "confidence": 96,
+      "location": {
+        "lat": 31.7825,
+        "lng": -106.4215
+      },
+      "trackId": 101,
+      "className": "person",
+      "zoneStatus": "RESTRICTED_BREACH"
+    },
+    {
+      "id": "inc-1789270490986-402",
+      "timestamp": "2026-09-12T23:00:00Z",
+      "status": "OPEN",
+      "dispatchedUnit": null,
+      "notes": "",
+      "cameraId": "CAM-ALPHA-01",
+      "cameraName": "Sector Alpha - Desert Perimeter Fence",
+      "sector": "ALPHA-01",
+      "type": "PERIMETER_BREACH",
+      "severity": "CRITICAL",
+      "targetClass": "person",
+      "confidence": 96,
+      "location": {
+        "lat": 31.7825,
+        "lng": -106.4215
+      },
+      "trackId": 101,
+      "className": "person",
+      "zoneStatus": "RESTRICTED_BREACH"
+    },
+    {
+      "id": "inc-1789270486903-99",
+      "timestamp": "2026-09-12T23:00:00Z",
+      "status": "OPEN",
+      "dispatchedUnit": null,
+      "notes": "",
+      "cameraId": "CAM-ALPHA-01",
+      "cameraName": "Sector Alpha - Desert Perimeter Fence",
+      "sector": "ALPHA-01",
+      "type": "PERIMETER_BREACH",
+      "severity": "CRITICAL",
+      "targetClass": "person",
+      "confidence": 96,
+      "location": {
+        "lat": 31.7825,
+        "lng": -106.4215
+      },
+      "trackId": 101,
+      "className": "person",
+      "zoneStatus": "RESTRICTED_BREACH"
+    },
+    {
+      "id": "inc-1789270480382-397",
+      "timestamp": "2026-09-12T23:00:00Z",
+      "status": "OPEN",
+      "dispatchedUnit": null,
+      "notes": "",
+      "cameraId": "CAM-ALPHA-01",
+      "cameraName": "Sector Alpha - Desert Perimeter Fence",
+      "sector": "ALPHA-01",
+      "type": "PERIMETER_BREACH",
+      "severity": "CRITICAL",
+      "targetClass": "person",
+      "confidence": 96,
+      "location": {
+        "lat": 31.7825,
+        "lng": -106.4215
+      },
+      "trackId": 101,
+      "className": "person",
+      "zoneStatus": "RESTRICTED_BREACH"
+    },
+    {
+      "id": "inc-1789270475187-822",
+      "timestamp": "2026-09-12T23:00:00Z",
+      "status": "OPEN",
+      "dispatchedUnit": null,
+      "notes": "",
+      "cameraId": "CAM-ALPHA-01",
+      "cameraName": "Sector Alpha - Desert Perimeter Fence",
+      "sector": "ALPHA-01",
+      "type": "PERIMETER_BREACH",
+      "severity": "CRITICAL",
+      "targetClass": "person",
+      "confidence": 96,
+      "location": {
+        "lat": 31.7825,
+        "lng": -106.4215
+      },
+      "trackId": 101,
+      "className": "person",
+      "zoneStatus": "RESTRICTED_BREACH"
+    },
+    {
+      "id": "inc-1789265044578-745",
+      "timestamp": "2026-09-12T23:00:00Z",
+      "status": "OPEN",
+      "dispatchedUnit": null,
+      "notes": "",
+      "cameraId": "CAM-ALPHA-01",
+      "cameraName": "Sector Alpha - Desert Perimeter Fence",
+      "sector": "ALPHA-01",
+      "type": "PERIMETER_BREACH",
+      "severity": "CRITICAL",
+      "targetClass": "person",
+      "confidence": 96,
+      "location": {
+        "lat": 31.7825,
+        "lng": -106.4215
+      },
+      "trackId": 101,
+      "className": "person",
+      "zoneStatus": "RESTRICTED_BREACH"
+    },
+    {
+      "id": "inc-1789236834296-962",
+      "timestamp": "2026-09-12T23:00:00Z",
+      "status": "OPEN",
+      "dispatchedUnit": null,
+      "notes": "",
+      "cameraId": "CAM-ALPHA-01",
+      "cameraName": "Sector Alpha - Desert Perimeter Fence",
+      "sector": "ALPHA-01",
+      "type": "PERIMETER_BREACH",
+      "severity": "CRITICAL",
+      "targetClass": "person",
+      "confidence": 96,
+      "location": {
+        "lat": 31.7825,
+        "lng": -106.4215
+      },
+      "trackId": 101,
+      "className": "person",
+      "zoneStatus": "RESTRICTED_BREACH"
+    },
+    {
+      "id": "inc-1789236831973-539",
+      "timestamp": "2026-09-12T23:00:00Z",
+      "status": "OPEN",
+      "dispatchedUnit": null,
+      "notes": "",
+      "cameraId": "CAM-ALPHA-01",
+      "cameraName": "Sector Alpha - Desert Perimeter Fence",
+      "sector": "ALPHA-01",
+      "type": "PERIMETER_BREACH",
+      "severity": "CRITICAL",
+      "targetClass": "person",
+      "confidence": 96,
+      "location": {
+        "lat": 31.7825,
+        "lng": -106.4215
+      },
+      "trackId": 101,
+      "className": "person",
+      "zoneStatus": "RESTRICTED_BREACH"
+    },
+    {
+      "id": "inc-1789236827766-225",
+      "timestamp": "2026-09-12T23:00:00Z",
+      "status": "OPEN",
+      "dispatchedUnit": null,
+      "notes": "",
+      "cameraId": "CAM-ALPHA-01",
+      "cameraName": "Sector Alpha - Desert Perimeter Fence",
+      "sector": "ALPHA-01",
+      "type": "PERIMETER_BREACH",
+      "severity": "CRITICAL",
+      "targetClass": "person",
+      "confidence": 96,
+      "location": {
+        "lat": 31.7825,
+        "lng": -106.4215
+      },
+      "trackId": 101,
+      "className": "person",
+      "zoneStatus": "RESTRICTED_BREACH"
+    },
+    {
+      "id": "inc-1789236573594-109",
+      "timestamp": "2026-09-12T23:00:00Z",
+      "status": "OPEN",
+      "dispatchedUnit": null,
+      "notes": "",
+      "cameraId": "CAM-ALPHA-01",
+      "cameraName": "Sector Alpha - Desert Perimeter Fence",
+      "sector": "ALPHA-01",
+      "type": "PERIMETER_BREACH",
+      "severity": "CRITICAL",
+      "targetClass": "person",
+      "confidence": 96,
+      "location": {
+        "lat": 31.7825,
+        "lng": -106.4215
+      },
+      "trackId": 101,
+      "className": "person",
+      "zoneStatus": "RESTRICTED_BREACH"
+    },
+    {
+      "id": "inc-1789235862553-550",
+      "timestamp": "2026-09-12T23:00:00Z",
+      "status": "OPEN",
+      "dispatchedUnit": null,
+      "notes": "",
+      "cameraId": "CAM-ALPHA-01",
+      "type": "PERIMETER_BREACH",
+      "severity": "CRITICAL",
+      "trackId": 101,
+      "className": "person",
+      "zoneStatus": "RESTRICTED_BREACH",
+      "targetClass": "person",
+      "cameraName": "Sector Alpha - Desert Perimeter Fence",
+      "sector": "ALPHA-01",
+      "confidence": 92,
+      "location": {
+        "lat": 31.7825,
+        "lng": -106.4215
+      }
+    },
+    {
+      "id": "inc-1789235060791-540",
+      "timestamp": "2026-09-12T23:00:00Z",
+      "status": "OPEN",
+      "dispatchedUnit": null,
+      "notes": "",
+      "cameraId": "CAM-ALPHA-01",
+      "type": "PERIMETER_BREACH",
+      "severity": "CRITICAL",
+      "trackId": 101,
+      "className": "person",
+      "zoneStatus": "RESTRICTED_BREACH",
+      "targetClass": "person",
+      "cameraName": "Sector Alpha - Desert Perimeter Fence",
+      "sector": "ALPHA-01",
+      "confidence": 92,
+      "location": {
+        "lat": 31.7825,
+        "lng": -106.4215
+      }
+    },
+    {
+      "id": "inc-1789235013864-564",
+      "timestamp": "2026-09-12T23:00:00Z",
+      "status": "OPEN",
+      "dispatchedUnit": null,
+      "notes": "",
+      "cameraId": "CAM-ALPHA-01",
+      "type": "PERIMETER_BREACH",
+      "severity": "CRITICAL",
+      "trackId": 101,
+      "className": "person",
+      "zoneStatus": "RESTRICTED_BREACH",
+      "targetClass": "person",
+      "cameraName": "Sector Alpha - Desert Perimeter Fence",
+      "sector": "ALPHA-01",
+      "confidence": 92,
+      "location": {
+        "lat": 31.7825,
+        "lng": -106.4215
+      }
+    },
+    {
+      "id": "inc-1789234959490-559",
+      "timestamp": "2026-09-12T23:00:00Z",
+      "status": "OPEN",
+      "dispatchedUnit": null,
+      "notes": "",
+      "cameraId": "CAM-ALPHA-01",
+      "type": "PERIMETER_BREACH",
+      "severity": "CRITICAL",
+      "trackId": 101,
+      "className": "person",
+      "zoneStatus": "RESTRICTED_BREACH",
+      "targetClass": "person",
+      "cameraName": "Sector Alpha - Desert Perimeter Fence",
+      "sector": "ALPHA-01",
+      "confidence": 92,
+      "location": {
+        "lat": 31.7825,
+        "lng": -106.4215
+      }
+    },
+    {
+      "id": "inc-1789234950596-353",
+      "timestamp": "2026-09-12T17:42:30.596Z",
+      "status": "OPEN",
+      "dispatchedUnit": null,
+      "notes": "",
+      "cameraId": "CAM-ALPHA-01",
+      "type": "TRIPWIRE_BREACH",
+      "severity": "CRITICAL",
+      "trackId": 99,
+      "className": "person",
+      "zone": "Restricted Bollard Line",
+      "snapshotPath": "alerts_snapshots/sample.jpg",
+      "targetClass": "person",
+      "cameraName": "Sector Alpha - Desert Perimeter Fence",
+      "sector": "ALPHA-01",
+      "confidence": 92,
+      "location": {
+        "lat": 31.7825,
+        "lng": -106.4215
+      }
+    },
+    {
+      "id": "inc-1789234891726-230",
+      "timestamp": "2026-09-12T23:00:00Z",
+      "status": "OPEN",
+      "dispatchedUnit": null,
+      "notes": "",
+      "cameraId": "CAM-ALPHA-01",
+      "type": "PERIMETER_BREACH",
+      "severity": "CRITICAL",
+      "trackId": 101,
+      "className": "person",
+      "zoneStatus": "RESTRICTED_BREACH",
+      "targetClass": "person",
+      "cameraName": "Sector Alpha - Desert Perimeter Fence",
+      "sector": "ALPHA-01",
+      "confidence": 92,
+      "location": {
+        "lat": 31.7825,
+        "lng": -106.4215
+      }
+    }
+  ],
+  "patrolUnits": [
+    {
+      "id": "patrol-1",
+      "callsign": "QRF Team Alpha",
+      "status": "PATROLLING",
+      "location": {
+        "lat": 31.781,
+        "lng": -106.425
+      },
+      "sector": "ALPHA"
+    },
+    {
+      "id": "patrol-2",
+      "callsign": "Interceptor Viper 2",
+      "status": "STANDBY",
+      "location": {
+        "lat": 31.7915,
+        "lng": -106.409
+      },
+      "sector": "BRAVO"
+    },
+    {
+      "id": "patrol-3",
+      "callsign": "Riverine Unit 01",
+      "status": "PATROLLING",
+      "location": {
+        "lat": 31.768,
+        "lng": -106.44
+      },
+      "sector": "CHARLIE"
+    },
+    {
+      "id": "patrol-4",
+      "callsign": "Aerial Drone Falcon-9",
+      "status": "AIRBORNE",
+      "location": {
+        "lat": 31.775,
+        "lng": -106.43
+      },
+      "sector": "TACTICAL_UAV"
+    }
+  ],
+  "settings": {
+    "audioAlerts": true,
+    "aiSensitivity": 0.65,
+    "falseAlarmFilter": true,
+    "loiteringThresholdSec": 6
+  }
+}

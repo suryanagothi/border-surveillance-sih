@@ -251,6 +251,48 @@
   ],
   "incidents": [
     {
+      "id": "inc-1789319493817-661",
+      "timestamp": "2026-09-13T17:11:33.817Z",
+      "status": "OPEN",
+      "dispatchedUnit": null,
+      "notes": "",
+      "cameraId": "cam-01",
+      "cameraName": "Sector Alpha - Desert Perimeter Fence",
+      "sector": "ALPHA-01",
+      "type": "BREACH_GEOFENCE",
+      "severity": "CRITICAL",
+      "targetClass": "CAR",
+      "confidence": 95,
+      "location": {
+        "lat": 31.7825,
+        "lng": -106.4215
+      },
+      "trackId": 3,
+      "className": "CAR",
+      "zone": "Sector Alpha"
+    },
+    {
+      "id": "inc-1789319493789-448",
+      "timestamp": "2026-09-13T17:11:33.789Z",
+      "status": "OPEN",
+      "dispatchedUnit": null,
+      "notes": "",
+      "cameraId": "cam-01",
+      "cameraName": "Sector Alpha - Desert Perimeter Fence",
+      "sector": "ALPHA-01",
+      "type": "BREACH_GEOFENCE",
+      "severity": "CRITICAL",
+      "targetClass": "CAR",
+      "confidence": 95,
+      "location": {
+        "lat": 31.7825,
+        "lng": -106.4215
+      },
+      "trackId": 1,
+      "className": "CAR",
+      "zone": "Sector Alpha"
+    },
+    {
       "id": "inc-1789292745894-374",
       "timestamp": "2026-09-13T09:45:45.894Z",
       "status": "OPEN",
